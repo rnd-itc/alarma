@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>في الملجأ معاً — بروتوكول الإنذار للعائلة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-y:scroll;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;direction:rtl;color:#2D3748;background:#F0F4F8;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:rgba(66,99,135,0.2);border-radius:4px}
+:root{
+  --navy:#1B3A5C;--navy-light:#2D5F8A;--sky:#4A90C4;--sky-soft:#A8CCE8;
+  --safe:#3A8F6B;--safe-soft:#B8DFC8;--warn:#D4915A;--warn-soft:#F0D4B8;
+  --calm:#6B7FA0;--calm-soft:#C8D4E4;--rose:#B85A6B;--rose-soft:#E8C0C8;
+  --purple:#7B68AE;--purple-soft:#C8BFD8;
+  --card:#FFFFFF;--text:#2D3748;--text-soft:#6B7FA0;
+  --serif:'Cairo',sans-serif;--sans:'Cairo',sans-serif;
+  --radius:18px;--shadow:0 2px 16px rgba(27,58,92,0.06);
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(74,144,196,0.3)}50%{box-shadow:0 0 0 20px rgba(74,144,196,0)}}
+.app{max-width:640px;margin:0 auto;padding-bottom:20px;position:relative;z-index:1}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 50%,var(--sky) 100%);padding:40px 24px 32px;text-align:center;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;left:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.hero-icon{font-size:48px;margin-bottom:10px;display:inline-block;animation:pulse 3s ease-in-out infinite}
+.hero h1{font-family:'Cairo',sans-serif;font-size:28px;font-weight:900;color:#fff;margin-bottom:6px;line-height:1.4}
+.hero h1 span{color:var(--sky-soft)}
+.hero p{color:rgba(255,255,255,0.7);font-size:14px;font-weight:300;line-height:1.7;max-width:340px;margin:0 auto}
+.nav{display:flex;gap:7px;padding:16px 16px 0;justify-content:center;flex-wrap:wrap}
+.pill{border-radius:20px;padding:8px 14px;font-size:11px;font-weight:600;font-family:'Cairo',sans-serif;cursor:pointer;outline:none;white-space:nowrap;border:1px solid;transition:all 0.2s;-webkit-tap-highlight-color:transparent}
+.pill:active{transform:scale(0.95)}
+.pill-save{background:rgba(58,143,107,0.08);border-color:rgba(58,143,107,0.2);color:var(--safe)}
+.pill-share{background:rgba(74,144,196,0.08);border-color:rgba(74,144,196,0.2);color:var(--sky)}
+.main-tabs{display:flex;margin:20px 16px 0;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(27,58,92,0.06)}
+.m-tab{flex:1;padding:14px 6px;text-align:center;font-size:11px;font-weight:600;font-family:'Cairo',sans-serif;cursor:pointer;border:none;background:transparent;color:var(--text-soft);transition:all 0.3s;outline:none;-webkit-tap-highlight-color:transparent}
+.m-tab .m-icon{font-size:20px;display:block;margin-bottom:3px}
+.m-tab.active{color:#fff}
+.m-tab.active.tab-phases{background:var(--navy)}
+.m-tab.active.tab-pfa{background:var(--safe)}
+.m-tab.active.tab-eshndk{background:var(--purple)}
+.phase-bar{display:flex;margin:16px 16px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(27,58,92,0.1);background:rgba(27,58,92,0.02)}
+.ph-btn{flex:1;padding:12px 6px;text-align:center;font-size:12px;font-weight:600;font-family:'Cairo',sans-serif;cursor:pointer;border:none;background:transparent;color:var(--text-soft);transition:all 0.3s;outline:none}
+.ph-btn .ph-i{font-size:18px;display:block;margin-bottom:2px}
+.ph-btn.active.p-before{background:var(--warn);color:#fff}
+.ph-btn.active.p-during{background:var(--rose);color:#fff}
+.ph-btn.active.p-after{background:var(--safe);color:#fff}
+.section{padding:0 16px;margin-top:20px}
+.sec-head{text-align:center;margin-bottom:16px}
+.sec-head h2{font-family:'Cairo',sans-serif;font-size:22px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.sec-head p{font-size:13px;color:var(--text-soft);line-height:1.6}
+.badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:600;margin-bottom:8px}
+.badge-warn{background:var(--warn-soft);color:#8B5E3C}
+.badge-danger{background:var(--rose-soft);color:#8B3A4A}
+.badge-safe{background:var(--safe-soft);color:#2A6B4A}
+.badge-purple{background:var(--purple-soft);color:#5B4A8A}
+.dim-card{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:14px;border:1px solid rgba(27,58,92,0.06);box-shadow:var(--shadow);cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.dim-card:active{transform:scale(0.985)}
+.dim-card.open{border-color:rgba(27,58,92,0.12);box-shadow:0 4px 24px rgba(27,58,92,0.1)}
+.dim-card .accent{position:absolute;top:0;right:0;bottom:0;width:4px;opacity:0;transition:opacity 0.3s;border-radius:0 4px 4px 0}
+.dim-card.open .accent{opacity:1}
+.dim-top{display:flex;gap:14px;align-items:center}
+.dim-icon{font-size:28px;flex-shrink:0;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px}
+.dim-info{flex:1}
+.dim-name{font-family:'Cairo',sans-serif;font-size:17px;font-weight:600;color:var(--navy);line-height:1.5}
+.dim-sub{font-size:12px;color:var(--text-soft);line-height:1.5;margin-top:2px}
+.dim-body{display:none;margin-top:16px;padding-top:16px;border-top:1px solid rgba(27,58,92,0.06);animation:fadeIn 0.3s}
+.dim-card.open .dim-body{display:block}
+.tip-list{list-style:none;padding:0}
+.tip-list li{padding:10px 0;font-size:13px;line-height:1.8;color:var(--text);display:flex;gap:10px;align-items:flex-start}
+.tip-list li:not(:last-child){border-bottom:1px dashed rgba(27,58,92,0.06)}
+.tip-num{flex-shrink:0;width:24px;height:24px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.dim-quote{margin-top:14px;padding:14px 16px;background:linear-gradient(135deg,rgba(27,58,92,0.04),rgba(27,58,92,0.01));border-radius:12px;border-right:3px solid var(--sky-soft);font-family:'Cairo',sans-serif;font-size:14px;color:var(--navy-light);line-height:1.8;font-style:italic}
+.warn-box{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(184,90,107,0.06);border:1px solid rgba(184,90,107,0.15);font-size:12px;color:var(--rose);line-height:1.7}
+.do-box{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(58,143,107,0.06);border:1px solid rgba(58,143,107,0.15);font-size:12px;color:var(--safe);line-height:1.7}
+.eshndk-tool{margin:0 16px 20px;padding:28px 20px;background:linear-gradient(170deg,#2A1F3D 0%,#1A1230 100%);border-radius:24px;text-align:center;position:relative;overflow:hidden}
+.eshndk-tool::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(123,104,174,0.1) 0%,transparent 60%)}
+.eshndk-wrap{position:relative;z-index:1}
+.eshndk-title{font-family:'Cairo',sans-serif;font-size:20px;color:var(--purple-soft);margin-bottom:4px;font-weight:700}
+.eshndk-sub{color:rgba(200,191,216,0.5);font-size:12px;margin-bottom:20px;line-height:1.6}
+.eshndk-steps{display:flex;gap:6px;margin-bottom:20px;justify-content:center}
+.eshndk-step{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid rgba(200,191,216,0.15);background:rgba(200,191,216,0.05);transition:all 0.5s;cursor:pointer}
+.eshndk-step.active{border-color:var(--purple);background:rgba(123,104,174,0.2);transform:scale(1.15)}
+.eshndk-step.done{border-color:var(--safe);background:rgba(58,143,107,0.15)}
+.eshndk-display{min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:16px}
+.eshndk-anim{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:12px;transition:all 0.5s}
+.eshndk-label{font-family:'Cairo',sans-serif;font-size:20px;color:#fff;font-weight:600;margin-bottom:4px}
+.eshndk-desc{color:rgba(200,191,216,0.7);font-size:13px;line-height:1.7;max-width:300px;margin:0 auto}
+.eshndk-btn{background:linear-gradient(135deg,var(--purple),#5B4A8A);border:none;border-radius:13px;padding:12px 28px;color:#fff;font-size:14px;font-family:'Cairo',sans-serif;font-weight:600;cursor:pointer;outline:none;box-shadow:0 4px 18px rgba(123,104,174,0.3);margin-top:8px}
+.eshndk-btn:active{transform:scale(0.96)}
+.eshndk-counter{color:rgba(200,191,216,0.35);font-size:11px;margin-top:10px}
+.pfa-toggle{display:flex;margin:16px 16px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(58,143,107,0.15);background:rgba(58,143,107,0.03)}
+.pfa-btn{flex:1;padding:12px 6px;text-align:center;font-size:13px;font-weight:600;font-family:'Cairo',sans-serif;cursor:pointer;border:none;background:transparent;color:var(--text-soft);transition:all 0.3s;outline:none}
+.pfa-btn .pfa-i{font-size:18px;display:block;margin-bottom:2px}
+.pfa-btn.active{background:var(--safe);color:#fff}
+.emergency-bar{margin:20px 16px;padding:16px 20px;background:linear-gradient(135deg,var(--rose),#9B3A4A);border-radius:16px;text-align:center;color:#fff}
+.emergency-bar h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.emergency-bar p{font-size:12px;opacity:0.85;line-height:1.6}
+.emergency-bar a{display:inline-block;margin:10px 4px 0;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);border-radius:10px;padding:8px 16px;color:#fff;text-decoration:none;font-size:13px;font-weight:600}
+.footer{padding:20px 16px 28px;text-align:center;border-top:1px solid rgba(27,58,92,0.06);margin-top:16px}
+.footer p{color:var(--text-soft);font-size:11px;line-height:1.8;opacity:0.55}
+.footer .cr{font-size:10px;margin-top:5px;opacity:0.35;color:var(--navy)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:10px 22px;border-radius:12px;font-size:13px;z-index:2000;transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);pointer-events:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,0.2);font-family:'Cairo',sans-serif;direction:rtl}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:400px){.hero h1{font-size:23px}.m-tab,.ph-btn{font-size:10px}.dim-name{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="app">
+
+<header class="hero">
+  <div class="hero-icon">🛡️</div>
+  <h1>في الملجأ <span>معاً</span></h1>
+  <p>بروتوكول الإنذار للعائلة — الملجأ، الإسعاف النفسي الأولي، والتنظيم الذاتي</p>
+</header>
+
+<div class="nav">
+  <button class="pill pill-share" onclick="shareApp()">📲 مشاركة</button>
+  <button class="pill pill-save" onclick="saveToPhone()">💾 حفظ</button>
+</div>
+
+<div class="main-tabs" id="mainTabs">
+  <button class="m-tab tab-phases active" onclick="setMainTab('phases',this)"><span class="m-icon">🏠</span>قبل/أثناء/بعد</button>
+  <button class="m-tab tab-pfa" onclick="setMainTab('pfa',this)"><span class="m-icon">🤝</span>إسعاف نفسي أولي</button>
+  <button class="m-tab tab-eshndk" onclick="setMainTab('eshndk',this)"><span class="m-icon">🫁</span>ت-ع-ت-ح-أ</button>
+</div>
+
+<div id="phasesSection">
+  <div class="phase-bar">
+    <button class="ph-btn p-before active" onclick="setPhase('before',this)"><span class="ph-i">⏰</span>قبل</button>
+    <button class="ph-btn p-during" onclick="setPhase('during',this)"><span class="ph-i">🚨</span>أثناء</button>
+    <button class="ph-btn p-after" onclick="setPhase('after',this)"><span class="ph-i">🌤️</span>بعد</button>
+  </div>
+  <div class="section" id="phaseContent"></div>
+</div>
+
+<div id="pfaSection" style="display:none">
+  <div class="pfa-toggle">
+    <button class="pfa-btn active" onclick="setPfa('adults',this)"><span class="pfa-i">🧑</span>بالغون</button>
+    <button class="pfa-btn" onclick="setPfa('kids',this)"><span class="pfa-i">🧒</span>أطفال</button>
+  </div>
+  <div class="section" id="pfaContent"></div>
+</div>
+
+<div id="eshndkSection" style="display:none">
+  <div class="eshndk-tool">
+    <div class="eshndk-wrap">
+      <div class="eshndk-title">بروتوكول ت-ع-ت-ح-أ</div>
+      <div class="eshndk-sub">٥ خطوات للتنظيم الذاتي — توقف، عضل، تنفس، حديث ذاتي، أمام</div>
+      <div class="eshndk-steps" id="eshSteps">
+        <div class="eshndk-step" onclick="goStep(0)">✋</div>
+        <div class="eshndk-step" onclick="goStep(1)">💪</div>
+        <div class="eshndk-step" onclick="goStep(2)">🫁</div>
+        <div class="eshndk-step" onclick="goStep(3)">💬</div>
+        <div class="eshndk-step" onclick="goStep(4)">🚶</div>
+      </div>
+      <div class="eshndk-display" id="eshDisplay">
+        <div class="eshndk-anim" id="eshAnim" style="background:rgba(200,191,216,0.1);border:2px solid rgba(200,191,216,0.2)">▶️</div>
+        <div class="eshndk-label" id="eshLabel">اضغل/ي للبدء</div>
+        <div class="eshndk-desc" id="eshDesc">يرشدك التدريب عبر ٥ خطوات للتنظيم الذاتي</div>
+      </div>
+      <button class="eshndk-btn" id="eshBtn" onclick="startEshndk()">ابدأ التدريب ▶️</button>
+      <div class="eshndk-counter" id="eshCounter"></div>
+    </div>
+  </div>
+  <div class="section" id="eshndkCards"></div>
+</div>
+
+<div class="emergency-bar">
+  <h3>🆘 في ضائقة؟</h3>
+  <p>مركز الدعم النفسي الوطني — *5486</p>
+  <a href="tel:*5486">📞 اتصل *5486</a>
+</div>
+
+<footer class="footer">
+  <p>أداة داعمة — لا تُغني عن العلاج المتخصص<br>مبني على نماذج: مَعَشة، ت-ع-ت-ح-أ</p>
+  <div class="cr">الائتلاف الإسرائيلي للصدمات النفسية (ITC)</div>
+</footer>
+</div>
+
+<script>
+var PHASES={
+before:{badge:"badge-warn",badgeText:"⏰ قبل الإنذار",title:"نستعد معاً",sub:"الاستعداد المسبق يقلل القلق ويرفع الشعور بالسيطرة",dims:[
+{id:"b1",icon:"🏃",name:"الجسدي",sub:"تهيئة الجسد والمكان",color:"var(--sky)",bg:"rgba(74,144,196,0.08)",tips:["جهّزوا حقيبة الملجأ: ماء، وجبات خفيفة، بطانيات، مصباح، شاحن","تدرّبوا على التنفس ٤-٤-٤ كعائلة","تأكدوا أن المكان مهوّى ومضاء ومريح","جهّزوا زجاجات ماء — للاستخدام بعد الإنذار لا أثناءه"],quote:"جسد يعرف المكان — يستجيب أفضل في لحظة الحقيقة"},
+{id:"b2",icon:"🧠",name:"الفكري",sub:"تنظيم المعلومات والتوقعات",color:"var(--navy)",bg:"rgba(27,58,92,0.06)",tips:["اشرحوا للأطفال: 'نسمع صفارة، ندخل الملجأ، ننتظر معاً'","وزّعوا الأدوار: من يغلق النافذة، من يساعد الصغار","جهّزوا قائمة أرقام هواتف مطبوعة","اسألوا كل فرد: 'ما الذي يساعدك حين تخاف؟'"],quote:"حين يعرف الدماغ ما هو متوقع — يتوتر أقل"},
+{id:"b3",icon:"💛",name:"العاطفي",sub:"الاعتراف والتطبيع",color:"var(--warn)",bg:"rgba(212,145,90,0.08)",tips:["'الخوف مقبول — المهم أننا معاً'","جهّزوا 'حاجة مُطمئنة' لكل طفل: دمية، بطانية","تحدثوا عن المشاعر المحتملة: خوف، غضب، حزن — وكلها مقبولة","الوالدان: انتبهوا لمشاعركم — لا يمكن التهدئة من وسط العاصفة"],quote:"المشاعر التي تأخذ مكاناً — تهدأ",warnText:"لا تقولوا 'لا سبب للخوف'. الأطفال يشعرون حين لا تتوافق الكلمات"},
+{id:"b4",icon:"🎯",name:"السلوكي",sub:"الروتين والأدوار",color:"var(--safe)",bg:"rgba(58,143,107,0.06)",tips:["حددوا روتين الدخول: نعل، حقيبة، ندخل، نغلق","أعطوا كل طفل دوراً: 'أنت مسؤول عن المصباح'","جهّزوا لعبة هادئة للملجأ: ورق، رسم، كتاب","تدرّبوا كلعبة: 'لنرَ كم نسرع حتى نكون جميعاً بالداخل!'"],quote:"الدور يمنح السيطرة. السيطرة تقلل القلق"},
+{id:"b5",icon:"👨‍👩‍👧‍👦",name:"الاجتماعي",sub:"الترابط العائلي والمجتمعي",color:"var(--rose)",bg:"rgba(184,90,107,0.06)",tips:["تحدثوا مع الجيران — من يحتاج مساعدة؟ من وحده؟","اتفقوا مع الأسرة: 'إن لم نكن في البيت — الأطفال إليكم'","مجموعة واتساب الجيران — للتحديثات والدعم"],quote:"مجتمع قوي يبدأ بمحادثة مع الجار"},
+{id:"b6",icon:"🏠",name:"البيئي",sub:"تهيئة الملجأ",color:"var(--calm)",bg:"rgba(107,127,160,0.06)",tips:["تأكدوا أن باب الملجأ يُفتح ويُغلق بشكل صحيح","إضاءة احتياطية: مصباح، شموع LED (بدون نار!)","حافظوا على النظافة — ملجأ فوضوي يزيد القلق","أضيفوا نعومة: بطانيات، وسائد، رسوم الأطفال على الجدار"],quote:"مكان منظم = حالة نفسية منظمة"}
+]},
+during:{badge:"badge-danger",badgeText:"🚨 أثناء الإنذار",title:"نتنفس، نكون حاضرين، معاً",sub:"الدقائق في الملجأ — البروتوكول الأهم",dims:[
+{id:"d1",icon:"🫁",name:"الجسدي",sub:"تهدئة الجسد",color:"var(--sky)",bg:"rgba(74,144,196,0.08)",tips:["ركّزوا على التنفس: شهيق ٤، ثبات ٤، زفير ٦","اقبضوا القبضات بقوة — ثم أفرجوا. ٣ مرات","ضغط متبادل للأيدي بإيقاع: نضغط ونُفرج","عدّ عكسي من ١٠ مع كل زفير"],quote:"توقف. عضل. تنفس. حديث ذاتي. أمام — ت-ع-ت-ح-أ",warnText:"لا تعطوا ماءً فوراً — البلع في حالة الاستثارة قد يسبب رد فعل جسدي سلبي. أيضاً لا تبادروا بعناق — اسألوا أولاً"},
+{id:"d2",icon:"🧠",name:"الفكري",sub:"أسئلة تستوجب التفكير",color:"var(--navy)",bg:"rgba(27,58,92,0.06)",tips:["أسئلة موضوعية: 'كم عددنا؟'، 'كم الساعة؟'","عدّوا معاً أشياء: 'كم لون في الغرفة؟'","ألغاز: 'ما الذي يمشي على ٤ صباحاً وعلى ٢ ظهراً؟'","وضّحوا: 'نحن في المكان الأكثر أماناً. ننتظر معاً'"],quote:"الأسئلة الموضوعية تُفعّل 'الدماغ المفكر' وتُخرج من التجمّد العاطفي",doText:"أسئلة مغلقة وبسيطة — لا 'ماذا تشعر؟'"},
+{id:"d3",icon:"💛",name:"العاطفي",sub:"الحضور والتشريع",color:"var(--warn)",bg:"rgba(212,145,90,0.08)",tips:["'أنا هنا معكم، لا أذهب إلى أي مكان'","'أنا أيضاً أشعر بدقات القلب. هذا مقبول'","امنحوا تعبيراً: 'من يريد رسم ما يشعر به؟'","التشريع: 'كل رد فعل الآن طبيعي'"],quote:"الحضور العاطفي لا الحل — هذا ما يلزم في لحظة الإنذار",warnText:"لا تُجبروا على الجلوس — جسد في حالة استثارة يحتاج شعوراً بالسيطرة. اتركوهم يختارون"},
+{id:"d4",icon:"🎯",name:"السلوكي",sub:"أفعال ملموسة",color:"var(--safe)",bg:"rgba(58,143,107,0.06)",tips:["مهام: 'أنت تعدّ حتى ٦٠'، 'أنت تمسك المصباح'","'أفكر في... تبدأ بحرف م'","رسم، ورق، ألغاز — مُجهَّزة مسبقاً","أغنية هادئة أو لحن مألوف"],quote:"فعل ملموس = سيطرة = خفض القلق",doText:"متجمدون: عدّ بصوت، مشي. هائجون: كرة مطاط، وسادة. باكون: هزّ لطيف، أغنية"},
+{id:"d5",icon:"👨‍👩‍👧‍👦",name:"الاجتماعي",sub:"الترابط والدعم",color:"var(--rose)",bg:"rgba(184,90,107,0.06)",tips:["اجلسوا قريباً — اللمس فقط بإذن: 'تريد عناقاً؟'","كل شخص يقول كلمة عما يشعر","'دائرة قوة': شيء واحد نشكر عليه","أرسلوا رسالة: 'نحن في الملجأ، نحبكم'"],quote:"في الملجأ لسنا محميين فقط — بل مترابطون"},
+{id:"d6",icon:"🏠",name:"البيئي",sub:"إدارة المكان",color:"var(--calm)",bg:"rgba(107,127,160,0.06)",tips:["ضوء ناعم — لا ظلام كامل ولا قوي جداً","سماعات تعزل الضوضاء للأطفال الحساسين","مروحة أو بطانية حسب الحرارة","زيت لافندر على منديل — رائحة مألوفة تُهدّئ"],quote:"بيئة منظمة = محفزات أقل = هدوء أكبر",warnText:"تجنبوا الأخبار في الخلفية — الإعلام يضخّم القلق خاصةً عند الأطفال"}
+]},
+after:{badge:"badge-safe",badgeText:"🌤️ بعد الإنذار",title:"نخرج، نتنفس، نعود",sub:"اللحظات بعد — هنا يبدأ المعالجة",dims:[
+{id:"a1",icon:"🏃",name:"الجسدي",sub:"تحرير وتهدئة",color:"var(--sky)",bg:"rgba(74,144,196,0.08)",tips:["اخرجوا — هواء، مساحة. الجسد يحتاج أن يعرف أنه انتهى","حركة: مشي، قفز، جري خفيف","ماء — الآن نعم! شرب، غسل وجه","تثبيت جسدي: 'نضغط الأيدي بقوة — ١، ٢، ٣!'"],quote:"جسمك اجتهد كثيراً — الآن يمكنه الراحة"},
+{id:"a2",icon:"🧠",name:"الفكري",sub:"بناء التسلسل",color:"var(--navy)",bg:"rgba(27,58,92,0.06)",tips:["'كان هناك إنذار، دخلنا، كنا معاً، انتهى الآن'","'الحدث انتهى ولم يعد موجوداً'","'ما أول شيء سنفعله الآن؟' — يعيد السيطرة"],quote:"قصة واضحة عما حدث تساعد الدماغ على التنظيم"},
+{id:"a3",icon:"💛",name:"العاطفي",sub:"معالجة واحتضان",color:"var(--warn)",bg:"rgba(212,145,90,0.08)",tips:["'كيف تشعرون؟ كل إجابة مقبولة'","'أرى أن هذا كان مخيفاً. هذا طبيعي'","رسم 'ما كان في الملجأ' — تعبير غير لفظي","الوالدان: تحتاجون أيضاً التحدث عما مررتم به"],quote:"لا حاجة للـ'إصلاح' — فقط امنحوا مكاناً آمناً",warnText:"لا تجبروا على الكلام. 'أنا هنا متى أردت' — يكفي"},
+{id:"a4",icon:"🎯",name:"السلوكي",sub:"العودة للروتين",color:"var(--safe)",bg:"rgba(58,143,107,0.06)",tips:["وجبة، لعب، جدول اليوم — الروتين بأسرع وقت","'ماذا الآن؟' — سؤال يعيد السيطرة","رتّبوا الملجأ معاً — فعل جماعي","'إنذار آخر اجتزناه' — يبني الكفاءة"],quote:"الروتين هو أقوى مرساة بعد العاصفة"},
+{id:"a5",icon:"👨‍👩‍👧‍👦",name:"الاجتماعي",sub:"المشاركة والمجتمع",color:"var(--rose)",bg:"rgba(184,90,107,0.06)",tips:["تحققوا من الجيران: 'كل شيء بخير عندكم؟'","مكالمة هاتفية للأجداد — مفيدة للجميع","الأطفال: 'هل تريد أن تحكي لصديقك ما فعلنا؟'"],quote:"في لحظات الأزمة ندرك كم نحتاج بعضنا"},
+{id:"a6",icon:"🏠",name:"البيئي",sub:"الترتيب والعودة",color:"var(--calm)",bg:"rgba(107,127,160,0.06)",tips:["افتحوا النوافذ — هواء نقي يشير إلى 'انتهى'","رتّبوا الملجأ للمرة القادمة","اخرجوا للفناء/الشرفة — تغيير البيئة مساعد"],quote:"ترتيب المكان = ترتيب النفس"}
+]}
+};
+
+var PFA={
+adults:{badge:"badge-safe",badgeText:"🤝 إسعاف نفسي أولي — بالغون",title:"نموذج م-ع-ش-ب للبالغين",sub:"التزام → تشجيع على النشاط → أسئلة تحفّز التفكير → بناء تسلسل الحدث",dims:[
+{id:"pa1",icon:"🤝",name:"م — التزام",sub:"أنا هنا معك — إقامة التواصل وشعور الأمان",color:"var(--safe)",bg:"rgba(58,143,107,0.06)",tips:["انضم لوضع الشخص: جلوس، وقوف، مشي — تكيّف معه","عرّف نفسك، اسأله عن اسمه","قل: 'أنا هنا معك ولا أذهب إلى أي مكان'","كن على مستوى العينين، تواصل بصري، لغة جسد هادئة"],quote:"الالتزام = تواصل إنساني. الشخص ليس وحيداً",warnText:"لا تعانق — اللمس المبادر يضخّم الاستثارة السمبثاوية. لا تُجلس — الجسد يحتاج السيطرة. لا تعطِ ماءً فوراً — البلع في حالة الاستثارة قد يسبب رد فعل سلبي"},
+{id:"pa2",icon:"🏃",name:"ع — تشجيع على النشاط",sub:"نشاط فعّال تجاه التهديد — لا تجمّد",color:"var(--sky)",bg:"rgba(74,144,196,0.08)",tips:["إن كان يستجيب — شجّعه على نشاط فعّال: 'هيا نمشي معاً'","إن لم يستجب — ضغط يدين بإيقاع ثابت، ساعده على النهوض تدريجياً","إن كان هائجاً — سِر خلفه، أعطه توجيهاً ومهمة بسيطة","أتح الاختيار بين ٢-٣ خيارات بسيطة"],quote:"النشاط الفعّال تجاه التهديد = تفسير أكثر إيجابية"},
+{id:"pa3",icon:"❓",name:"ش — أسئلة تحفّز التفكير",sub:"تفعيل التفكير — يعيد السيطرة",color:"var(--navy)",bg:"rgba(27,58,92,0.06)",tips:["أسئلة مغلقة: 'كم عمرك؟'، 'منذ متى أنت هنا؟'","أسئلة اختيار: 'هل تريد المشي أم الجلوس؟'","أسئلة موضوعية عن الحدث: 'كم كان عدد الناس؟'","لا أسئلة عاطفية مفتوحة — إنها تُغرق"],quote:"التواصل مع المصاب عبر القناة الذهنية لا العاطفية"},
+{id:"pa4",icon:"📋",name:"ب — بناء تسلسل الحدث",sub:"قصة واضحة — ماضٍ، حاضر، مستقبل",color:"var(--warn)",bg:"rgba(212,145,90,0.08)",tips:["اشرح بالتسلسل: 'ما حدث، ما يحدث الآن، ما هو متوقع'","أكّد أن الحدث انتهى ولم يعد موجوداً","'الآن نحن هنا وأنت بأمان'","اربطه بشخص مألوف: والدَين، قريب، شخص محبوب"],quote:"فهم أن الحدث المهدد انتهى — يعيد التفعيل"}
+]},
+kids:{badge:"badge-safe",badgeText:"🧒 إسعاف نفسي أولي — أطفال",title:"نموذج م-ع-ش-ب للأطفال",sub:"بروتوكول ملائم للعمر — حركة قبل الكلمات، لعب قبل الحوار",dims:[
+{id:"pk1",icon:"🤝",name:"م — الالتزام: أنا هنا معك",sub:"إقامة التواصل والأمان — في مستوى العينين",color:"var(--safe)",bg:"rgba(58,143,107,0.06)",tips:["اقترب لمستوى الطفل — اجلس على الأرض","لمس خفيف بإذن فقط: يد على كتف، يد بيد","استخدم الاسم الشخصي بنبرة هادئة ومطمئنة","تحدث ببطء، بوضوح، بجمل قصيرة","أظهر في لغة جسدك أنك هادئ: تنفس، استقرار، نظرة"],quote:"'اسمي ___، أنا هنا معك ولا أذهب إلى أي مكان'",doText:"<strong>٣-٦ سنوات:</strong> اجلس على الأرض بجانبه/ها، المس بلطف، كن صامتاً<br><strong>٧-١٨ سنة:</strong> 'اسمي ___، أنا هنا معك'"},
+{id:"pk2",icon:"🏃",name:"ع — تشجيع الحركة والفعل",sub:"التفعيل الجسدي — الأداة الرئيسية مع الأطفال",color:"var(--sky)",bg:"rgba(74,144,196,0.08)",tips:["حدّد التجمّد: نظرة فارغة، جسد متصلب، بكاء صامت","ابدأ بحركة صغيرة قبل أي حوار كلامي","استخدم اللعب: كرة، رسم، بناء","اقترح فعلاً ملموساً يمكن للطفل/ة تنفيذه الآن","ادمج التنفس في الحركة — طبيعياً لا مُكرهاً"],quote:"'هيا نقف ونتمدد — أيدينا للأعلى مثل الزرافة!'",doText:"<strong>متجمدون:</strong> مشي معاً، ضغط أيدي، عدّ بصوت<br><strong>هائجون:</strong> رمي كرة، قفز، جري منظّم<br><strong>باكون:</strong> هزّ لطيف، أغنية مع حركة<br><strong>حزانى:</strong> رسم مشترك، بناء، ألعاب يدوية"},
+{id:"pk3",icon:"❓",name:"ش — أسئلة: تفكير لا مشاعر",sub:"أسئلة موضوعية — تعيد السيطرة",color:"var(--navy)",bg:"rgba(27,58,92,0.06)",tips:["أسئلة محددة وبسيطة — لا 'ماذا تشعر؟'","أسئلة عن جسد، مكان، أشخاص: 'أين تسكن/ين؟'","أسئلة عدّ وتصنيف — تُفعّل 'الدماغ المفكر'","تجنّب الأسئلة العاطفية المفتوحة — إنها تُغرق","انتظر بصبر، لا تتسرع للجملة التالية"],quote:"'ماذا أكلت اليوم؟'، 'هل لديك صديق مقرّب؟'",doText:"<strong>٣-٦ سنوات:</strong> شخصيات وألعاب: 'الأرنب — أين كان؟'<br><strong>٧-١٨ سنة:</strong> 'أين كنت حين حدث هذا؟'"},
+{id:"pk4",icon:"📋",name:"ب — بناء الحدث: قصة، قوى، استمرار",sub:"سردية إيجابية للفعل والكفاءة",color:"var(--warn)",bg:"rgba(212,145,90,0.08)",tips:["ابنِ قصة واضحة: ما حدث — بصيغة الفاعل لا المفعول","أبرز ما فعله/فعلته الطفل/ة — 'نجحت في حماية نفسك!'","أضف 'ماذا الآن' — شعور بالسيطرة على التالي","أرسِخ في الجسد: 'الآن جسمك يعرف أنه انتهى'","اربطه بشخص مألوف: 'هيا نتصل بأمك — إنهم ينتظرون'"],quote:"'كان هنا [ما حدث]. الآن نحن هنا وأنت/ِ بأمان'",doText:"<strong>أنهِ دائماً بتثبيت جسدي:</strong><br>'نضغط الأيدي بقوة — ١، ٢، ٣! هيا!'<br>'خذ/خذي نفساً عميقاً — وأطلقه. رائع.'<br>'الآن جسمك يعرف أننا انتهينا وأنك بخير'"},
+{id:"pk5",icon:"⚠️",name:"مبادئ مهمة — ما لا نفعله",sub:"أخطاء شائعة وبدائل صحيحة",color:"var(--rose)",bg:"rgba(184,90,107,0.06)",tips:["❌ 'لا تبكِ، كل شيء بخير' — لا تُلغِ المشاعر","❌ 'اهدأ!' — لا يساعد طفلاً/ة خارج السيطرة","❌ أسئلة 'لماذا' — تُغرق ولا تفيد","❌ شرح ما حدث بالتفصيل — إغراق","❌ ترك الطفل/ة وحيداً مع المشاعر","❌ الكذب — 'كل شيء بخير' حين لا يكون"],quote:"حضور عاطفي لا حلول. صدق في مستوى الطفل/ة",doText:"✅ 'أرى أن هذا صعب عليك' — اعتراف<br>✅ 'هيا نحرّك الجسد' — توجيه للحركة<br>✅ أسئلة موضوعية قصيرة<br>✅ قصة بسيطة عما حدث<br>✅ حضور هادئ وصامت"}
+]}
+};
+
+var ESHNDK_STEPS=[
+{icon:"✋",name:"توقف",label:"توقف",color:"#B85A6B",bgAnim:"rgba(184,90,107,0.2)",borderAnim:"rgba(184,90,107,0.4)",anim:"none",desc:"آخذ وقفة. أضع وقفاً للأفكار. أوامر لنفسي: «توقف!»",instruction:"أغمضوا العينين لحظة. قولوا في الداخل: توقف! كل شيء يتجمد لثانية.",duration:5},
+{icon:"💪",name:"عضل",label:"عضل",color:"#D4915A",bgAnim:"rgba(212,145,90,0.2)",borderAnim:"rgba(212,145,90,0.4)",anim:"none",desc:"أنقل التركيز للجسد. اقبضوا القبضات بقوة — وأفرجوا!",instruction:"اقبضوا القبضات بقوة... ٣، ٢، ١ — أفرجوا! مرة أخرى: اقبضوا... وأفرجوا!",duration:10},
+{icon:"🫁",name:"تنفس",label:"تنفس",color:"#4A90C4",bgAnim:"rgba(74,144,196,0.2)",borderAnim:"rgba(74,144,196,0.4)",anim:"none",desc:"نفس عميق واحد، زفير بطيء. ثم ٢-٣ أنفاس إضافية بطيئة.",instruction:"شهيق عميق... ٤، ٣، ٢، ١. زفير بطيء... ٦، ٥، ٤، ٣، ٢، ١.",duration:18},
+{icon:"💬",name:"حديث ذاتي",label:"حديث ذاتي",color:"#7B68AE",bgAnim:"rgba(123,104,174,0.2)",borderAnim:"rgba(123,104,174,0.4)",anim:"none",desc:"أقول لنفسي جملة مفتاحية: «أستطيع الهدوء والاستجابة الصحيحة الآن»",instruction:"قولوا في الداخل: «أتصرف بشكل صحيح. ربما هذا أفضل وقت للتركيز لا الإمساك.»",duration:8},
+{icon:"🚶",name:"أمام",label:"أمام",color:"#3A8F6B",bgAnim:"rgba(58,143,107,0.2)",borderAnim:"rgba(58,143,107,0.4)",anim:"none",desc:"الآن أستطيع التقدم للأمام والتعامل مع ما يلزم.",instruction:"افتحوا العينين. خذوا خطوة واحدة للأمام — جسدياً أو ذهنياً. أنتم مستعدون.",duration:5}
+];
+
+var ESHNDK_CARDS=[
+{icon:"✋",name:"توقف — وقفة",sub:"نوقف الأوتوماتيكي",color:"var(--rose)",bg:"rgba(184,90,107,0.06)",tips:["نأخذ وقفة","نضع وقفاً للأفكار المتسارعة","نعطي أنفسنا أمراً: 'توقف!'","لا نستجيب أوتوماتيكياً — نتوقف لحظة"]},
+{icon:"💪",name:"عضل — تحرير جسدي",sub:"قبض وإفراج مقصود",color:"var(--warn)",bg:"rgba(212,145,90,0.06)",tips:["ننقل التركيز للجسد","اقبضوا القبضات بقوة (أو أي مجموعة عضلية)","ثم — أفرجوا عنها","كرروا ٢-٣ مرات. أحسّوا بالفرق"]},
+{icon:"🫁",name:"تنفس — تباطؤ",sub:"نفس عميق وبطيء",color:"var(--sky)",bg:"rgba(74,144,196,0.06)",tips:["نفس عميق واحد","نُطلق الهواء ببطء","ثم ٢-٣ أنفاس إضافية بطيئة","الهدف: إبطاء نبض القلب"]},
+{icon:"💬",name:"حديث ذاتي — جملة مفتاحية",sub:"ماذا أقول لنفسي",color:"var(--purple)",bg:"rgba(123,104,174,0.06)",tips:["نستخدم الحديث الداخلي","نقول جملة مفتاحية محضّرة مسبقاً","مثلاً: 'أستطيع الهدوء والاستجابة الصحيحة'","أو: 'ربما هذا أفضل وقت للتركيز لا الإمساك'"]},
+{icon:"🚶",name:"أمام — العودة للفعل",sub:"الآن أنا مستعد/ة للتحرك",color:"var(--safe)",bg:"rgba(58,143,107,0.06)",tips:["الآن أستطيع التحرك للأمام","أعود للتعامل مع ما يلزم","أو — أترك الموضوع وأعود إليه لاحقاً","الجسد هادئ، الذهن صافٍ، يمكن التصرف"]}
+];
+
+var mainTab="phases",currentPhase="before",pfaMode="adults";
+var eshTimer=null,eshRunning=false,eshStep=-1,eshCycles=0;
+
+function setMainTab(tab,btn){
+  mainTab=tab;
+  document.querySelectorAll('.m-tab').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  document.getElementById('phasesSection').style.display=tab==='phases'?'block':'none';
+  document.getElementById('pfaSection').style.display=tab==='pfa'?'block':'none';
+  document.getElementById('eshndkSection').style.display=tab==='eshndk'?'block':'none';
+  if(tab==='phases')renderPhase();
+  if(tab==='pfa')renderPfa();
+  if(tab==='eshndk')renderEshndkCards();
+}
+renderPhase();
+function setPhase(p,btn){currentPhase=p;document.querySelectorAll('.ph-btn').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');renderPhase();}
+function renderPhase(){
+  var d=PHASES[currentPhase];
+  var html='<div class="sec-head"><span class="badge '+d.badge+'">'+d.badgeText+'</span><h2>'+d.title+'</h2><p>'+d.sub+'</p></div>';
+  d.dims.forEach(function(dim,i){html+=buildCard(dim,i)});
+  document.getElementById('phaseContent').innerHTML=html;
+}
+function setPfa(mode,btn){pfaMode=mode;document.querySelectorAll('.pfa-btn').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');renderPfa();}
+function renderPfa(){
+  var d=PFA[pfaMode];
+  var html='<div class="sec-head"><span class="badge '+d.badge+'">'+d.badgeText+'</span><h2>'+d.title+'</h2><p>'+d.sub+'</p></div>';
+  d.dims.forEach(function(dim,i){html+=buildCard(dim,i)});
+  document.getElementById('pfaContent').innerHTML=html;
+}
+function buildCard(dim,i){
+  var h='<div class="dim-card" style="animation:slideUp 0.35s ease '+(i*0.06)+'s both" onclick="toggleDim(this)">';
+  h+='<div class="accent" style="background:'+dim.color+'"></div>';
+  h+='<div class="dim-top"><div class="dim-icon" style="background:'+dim.bg+'">'+dim.icon+'</div>';
+  h+='<div class="dim-info"><div class="dim-name">'+dim.name+'</div><div class="dim-sub">'+dim.sub+'</div></div></div>';
+  h+='<div class="dim-body"><ol class="tip-list">';
+  dim.tips.forEach(function(t,j){h+='<li><span class="tip-num" style="background:'+dim.color+'">'+(j+1)+'</span><span>'+t+'</span></li>'});
+  h+='</ol>';
+  if(dim.quote)h+='<div class="dim-quote">'+dim.quote+'</div>';
+  if(dim.warnText)h+='<div class="warn-box">❌ '+dim.warnText+'</div>';
+  if(dim.doText)h+='<div class="do-box">✅ '+dim.doText+'</div>';
+  h+='</div></div>';
+  return h;
+}
+function toggleDim(card){var w=card.classList.contains('open');document.querySelectorAll('.dim-card.open').forEach(function(c){c.classList.remove('open')});if(!w){card.classList.add('open');setTimeout(function(){card.scrollIntoView({behavior:'smooth',block:'nearest'})},120)}}
+function renderEshndkCards(){
+  var html='<div class="sec-head"><span class="badge badge-purple">📖 شرح الخطوات</span><h2>٥ خطوات ت-ع-ت-ح-أ</h2><p>كل خطوة مفصّلة — للقراءة والتدريب</p></div>';
+  ESHNDK_CARDS.forEach(function(c,i){html+=buildCard(c,i)});
+  document.getElementById('eshndkCards').innerHTML=html;
+}
+function startEshndk(){
+  if(eshRunning){stopEshndk();return}
+  eshRunning=true;eshStep=-1;eshCycles=0;
+  document.getElementById('eshBtn').textContent='أوقف التدريب ⏹';
+  nextEshStep();
+}
+function stopEshndk(){
+  eshRunning=false;clearTimeout(eshTimer);eshStep=-1;
+  document.getElementById('eshBtn').textContent='ابدأ التدريب ▶️';
+  document.querySelectorAll('.eshndk-step').forEach(function(s){s.classList.remove('active','done')});
+  var anim=document.getElementById('eshAnim');
+  anim.style.animation='none';anim.style.background='rgba(200,191,216,0.1)';anim.style.border='2px solid rgba(200,191,216,0.2)';
+  anim.textContent='▶️';
+  document.getElementById('eshLabel').textContent='اضغل/ي للبدء';
+  document.getElementById('eshDesc').textContent='';
+  document.getElementById('eshCounter').textContent='';
+}
+function nextEshStep(){
+  if(!eshRunning)return;
+  eshStep++;
+  if(eshStep>=ESHNDK_STEPS.length){eshCycles++;document.getElementById('eshCounter').textContent='دورات: '+eshCycles;eshStep=0}
+  var s=ESHNDK_STEPS[eshStep];
+  document.querySelectorAll('.eshndk-step').forEach(function(el,idx){
+    el.classList.remove('active','done');
+    if(idx<eshStep)el.classList.add('done');
+    if(idx===eshStep)el.classList.add('active');
+  });
+  var anim=document.getElementById('eshAnim');
+  anim.textContent=s.icon;anim.style.background=s.bgAnim;anim.style.border='2px solid '+s.borderAnim;
+  document.getElementById('eshLabel').textContent=s.label;
+  document.getElementById('eshDesc').textContent=s.instruction;
+  eshTimer=setTimeout(nextEshStep,s.duration*1000);
+}
+function goStep(idx){if(!eshRunning){startEshndk();return}clearTimeout(eshTimer);eshStep=idx-1;nextEshStep();}
+function shareApp(){
+  var t='🛡️ في الملجأ معاً — بروتوكول الإنذار للعائلة\nإسعاف نفسي أولي + تنظيم ذاتي + إرشادات الملجأ';
+  if(navigator.share){navigator.share({title:'في الملجأ معاً',text:t}).catch(function(){})}
+  else{toast('📋 تم النسخ!')}
+}
+function saveToPhone(){
+  var t='🛡️ في الملجأ معاً — بروتوكول الإنذار للعائلة\n\n';
+  ['before','during','after'].forEach(function(p){var d=PHASES[p];t+='\n'+d.badgeText+'\n';d.dims.forEach(function(dim){t+=dim.icon+' '+dim.name+': ';dim.tips.forEach(function(tip,i){t+=(i+1)+'. '+tip+' '});t+='\n'})});
+  t+='\n🫁 ت-ع-ت-ح-أ: توقف → عضل → تنفس → حديث ذاتي → أمام\n';
+  t+='\n———\nمركز الصمود الوطني *5486\nITC — الائتلاف الإسرائيلي للصدمات النفسية';
+  if(navigator.share){navigator.share({title:'في الملجأ معاً',text:t}).catch(function(){dlFile(t)})}else{dlFile(t)}
+}
+function dlFile(t){var b=new Blob(['\uFEFF'+t],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='في_الملجأ_معاً.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);toast('📲 تم الحفظ!')}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2400)}
+document.addEventListener('touchstart',function(){},{passive:true});
+(function(){function r(){try{window.parent.postMessage({type:'iframeResize',height:document.body.scrollHeight},'*')}catch(e){}}r();setInterval(r,2000)})();
+</script>
+</body>
+</html>
